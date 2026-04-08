@@ -90,17 +90,16 @@ public class Principal {
     private static void imprimirFuncionarios(List<Funcionario> funcionarios) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-        funcionarios.forEach(f -> {
-            System.out.printf("Nome: %-10s | Data Nasc: %s | Salário: R$ %5s | Função: %s%n",
+        funcionarios.forEach(f -> System.out.printf("Nome: %-10s | Data Nasc: %s | Salário: R$ %5s | Função: %s%n",
                     f.getNome(),
                     f.getDataNascimento().format(formatter),
                     VERDE + formatarMoeda(f.getSalario()) + RESET,
-                    f.getFuncao());
-        });
+                    f.getFuncao())
+        );
     }
 
     private static String formatarMoeda(BigDecimal valor) {
-        NumberFormat nf = NumberFormat.getInstance(new Locale("pt", "BR"));
+        NumberFormat nf = NumberFormat.getInstance(Locale.of("pt", "BR"));
         nf.setMinimumFractionDigits(2);
         nf.setMaximumFractionDigits(2);
         return nf.format(valor);
